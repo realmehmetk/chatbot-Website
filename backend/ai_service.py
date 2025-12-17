@@ -3,7 +3,7 @@ from utils import get_next_gemini_key, get_next_openai_key, get_gemini_count, ge
 
 class AIService:
     def __init__(self):
-        self.client = httpx.AsyncClient(20)
+        self.client = httpx.AsyncClient(timeout=20)
 
     async def ask_openai(self, full_history: str):
         url = "https://api.openai.com/v1/chat/completions"
