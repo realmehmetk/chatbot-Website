@@ -56,8 +56,8 @@ class AIService:
 
         for attempt in range(max_retries):
             try:
-                api_key = get_next_gemini_key()
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
+                api_key = get_next_gemini_key().strip()
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key={api_key}"
                 
                 payload = {
                     "contents": gemini_contents,
@@ -80,7 +80,7 @@ class AIService:
             except Exception as e:
                 print(f"HATA (Gemini - Deneme {attempt+1}): {e}")
                 if attempt == max_retries - 1:
-                    return f"Gemini Hata: {str(e)}"
+                    raise e
         
     async def close(self):
         await self.client.aclose()

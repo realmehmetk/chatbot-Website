@@ -1,7 +1,8 @@
-.env
 venv/
+env/
+.venv/
+.env
+backend/.env
 __pycache__/
-.DS_Store
 *.pyc
-data/*.db
-data/*.json
+.vscode/
