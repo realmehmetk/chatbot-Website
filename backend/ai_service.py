@@ -36,8 +36,7 @@ class AIService:
                 print(f"HATA (OpenAI): Bu anahtar çalışmadı ({str(e)}). Sıradakine geçiliyor...")
                 if attempt == max_retries - 1:
                     return f"Bütün anahtarlar denendi ama cevap alınamadı. Son hata: {str(e)}"
-                
-        
+                        
     async def ask_gemini(self, full_history: list):
         max_retries = get_gemini_count()
         if max_retries == 0:
