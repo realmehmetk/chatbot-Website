@@ -2,303 +2,104 @@
   "questions": [
     {
       "id": 1,
-      "question": "Ege Üniversitesi kampüsünde ulaşım için hangi araç sıkça kullanılır?",
-      "answer": "Ege Üniversitesi'nde kampüs içinde en çok kullanılan ulaşım aracı ESHOT otobüsleridir."
+      "question": "Ege Yapay Zeka Topluluğu nedir?",
+      "answer": "Ege Üniversitesi ve çevresindeki öğrenciler, araştırmacılar ve meraklıların yapay zeka, makine öğrenimi ve veri bilimi konularında bilgi paylaşımı, proje geliştirme ve etkinlik düzenlemek için bir araya geldiği gönüllü bir topluluktur."
     },
     {
       "id": 2,
-      "question": "Türkiye'nin başkenti neresidir?",
-      "answer": "Türkiye'nin başkenti Ankara'dır."
+      "question": "Ege Yapay Zeka Topluluğu'na nasıl katılabilirim?",
+      "answer": "Dönem başlarında açılan standlarda veya instagram hesabındaki katılım linkinden topluluğa katılabilirsiniz."
     },
     {
       "id": 3,
-      "question": "Ege Üniversitesi'nin öğrenci kimlik kartı hangi hizmetlerde kullanılır?",
-      "answer": "Kütüphane girişleri, yemekhane, spor tesisleri ve kampüs doğrulaması için kullanılır."
+      "question": "Ege Yapay Zeka Topluluğu hangi etkinlikleri düzenliyor?",
+      "answer": "Seminerler, workshoplar, hackathonlar, proje tanıtımları ve kariyer sohbetleri düzenlenmektedir."
     },
     {
       "id": 4,
-      "question": "Ege Üniversitesi Bilgisayar Mühendisliği Bölümü hangi yıl kurulmuştur?",
-      "answer": "Ege Üniversitesi Bilgisayar Mühendisliği Bölümü 1982 yılında kurulmuştur."
+      "question": "Ege Yapay Zeka Topluluğu'na üyelik ücretli mi?",
+      "answer": "Çoğu öğrenci topluluğunda olduğu gibi temel üyelik ücretsizdir; bazı atölye veya sertifikalı kurslar için ücret talep edilebilir."
     },
     {
       "id": 5,
-      "question": "Dünyanın en büyük okyanusu hangisidir?",
-      "answer": "Dünyanın en büyük okyanusu Pasifik Okyanusu'dur."
+      "question": "Ege Yapay Zeka Topluluğu'nda yeni başlayanlar için kaynak veya mentorluk var mı?",
+      "answer": "Evet başlangıç seviyesinde rehber materyaller, mentorluk programları ve proje takımları bulunur. Python, temel ML kavramları ve pratik uygulama desteği sunulur."
     },
     {
       "id": 6,
-      "question": "Ege Üniversitesi'nin resmi öğrenci bilgi sistemi nedir?",
-      "answer": "Ege Üniversitesi'nin resmi öğrenci bilgi sistemi Ege OBYS'dir."
+      "question": "Projelere nasıl dahil olabilirim?",
+      "answer": "Projeler genelde başvuru veya ekip içi çağrı ile duyurulur. İlgilendiğiniz alanları ve becerilerinizi belirten bir mesaj atarak ekip liderleriyle iletişime geçebilirsiniz."
     },
     {
       "id": 7,
-      "question": "Güneş Sistemi'ndeki en büyük gezegen hangisidir?",
-      "answer": "Güneş Sistemi'ndeki en büyük gezegen Jüpiter'dir."
-    },
-    {
-      "id": 8,
-      "question": "Ege Üniversitesi öğrencileri kampüs içinde internet erişimi için hangi ağı kullanır?",
-      "answer": "Ege Üniversitesi öğrencileri kampüs içinde internet erişimi için Eduroam ağını kullanır."
-    },
-    {
-      "id": 9,
-      "question": "Türkiye'nin yüzölçümü en büyük ili hangisidir?",
-      "answer": "Türkiye'nin yüzölçümü en büyük ili Konya'dır."
-    },
-    {
-      "id": 10,
-      "question": "Ege Üniversitesi'nde kullanılan akademik not sistemi nedir?",
-      "answer": "Ege Üniversitesi'nde 4.00 üzerinden not sistemi kullanılır."
-    },
-    {
-      "id": 11,
-      "question": "Ege Üniversitesi hangi şehirde bulunmaktadır?",
-      "answer": "Ege Üniversitesi İzmir'de bulunmaktadır."
-    },
-    {
-      "id": 12,
-      "question": "Ege Üniversitesi'nin resmi radyosunun adı nedir?",
-      "answer": "Ege Üniversitesi'nin resmi radyosunun adı Radyo Ege Kampüs'tür."
-    },
-    {
-      "id": 13,
-      "question": "Ege Üniversitesi'nde 1 yıl içerisinde kaç dönem vardır?",
-      "answer": "Ege Üniversitesi'nde 1 yıl içerisinde Güz ve Bahar dönemleri olmak üzere 2 dönem vardır."
-    },
-    {
-      "id": 14,
-      "question": "Ege Üniversitesi'nde kulüp tanıtım günleri ne amaçla yapılır?",
-      "answer": "Kulüp tanıtım günleri öğrencilerin Ege Üniversitesi'nde bulunan kulüpleri tanıması ve onlara katılması için yapılır."
-    },
-    {
-      "id": 15,
-      "question": "Ege Üniversitesi'nde bir öğrenci en fazla kaç farklı kulübe katılabilir?",
-      "answer": "Ege Üniversitesi'nde bir öğrenci en fazla 3 farklı kulübe katılabilir."
-    },
-    {
-      "id": 16,
-      "question": "Ege Üniversitesi kampüsündeki ring servisleri ne amaçla kullanılır?",
-      "answer": "Ege Üniversitesi kampüsündeki ring servisleri kampüs içi kısa mesafe ulaşım için kullanılır."
-    },
-    {
-      "id": 17,
-      "question": "Ege Üniversitesi kütüphanesi hafta içi hangi saatlerde açıktır?",
-      "answer": "Ege Üniversitesi kütüphanesi hafta içi 8:00 - 21:00 saat aralığında açıktır."
-    },
-    {
-      "id": 18,
-      "question": "Ege Üniversitesi kütüphanesi hafta sonu hangi saatlerde açıktır?",
-      "answer": "Ege Üniversitesi kütüphanesi hafta sonu 10:00 - 18:00 saat aralığında açıktır."
-    },
-    {
-      "id": 19,
-      "question": "Ay'a ilk ayak basan insan kimdir?",
-      "answer": "Ay'a ilk ayak basan insan Neil Armstrong'dur."
-    },
-    {
-      "id": 20,
-      "question": "Türkiye kaç coğrafi bölgeye ayrılır?",
-      "answer": "Türkiye, 7 coğrafi bölgeye ayrılır."
-    },
-    {
-      "id": 21,
-      "question": "İnsan kalbinde kaç adet kapakçık vardır?",
-      "answer": "İnsan kalbinde 4 adet kapakçık vardır."
-    },
-    {
-      "id": 22,
-      "question": "Yer çekimi kuvvetini kim keşfetmiştir?",
-      "answer": "Yer çekimi kuvvetini Isaac Newton keşfetmiştir."
-    },
-    {
-      "id": 23,
-      "question": "Elektrik akımının birimi nedir?",
-      "answer": "Elektrik akımının birimi Amper'dir."
-    },
-    {
-      "id": 24,
       "question": "Ege Üniversitesi Yapay Zeka Topluluğu'nda kaç birim vardır?",
       "answer": "Ege Üniversitesi Yapay Zeka Topluluğu'nda 4 birim vardır."
     },
     {
-      "id": 25,
-      "question": "Ege Üniversitesi Yapay Zeka Topluluğu'nda bulunan birimler nelerdir?",
-      "answer": "Ege Üniversitesi Yapay Zeka Topluluğu'nda bulunan birimler; Literatür Birimi, Sosyal Medya Birimi, Organizasyon ve Sponsorluk Birimi ve Proje Birimi'dir."
+      "id": 8,
+      "question": "Etkinlik takvimi nasıl takip edilir?",
+      "answer": "Topluluk takvimi genellikle WhatsApp duyuruları ve sosyal medya paylaşımlarıyla güncellenir."
     },
     {
-      "id": 26,
+      "id": 9,
+      "question": "Toplulukta hangi roller var?",
+      "answer": "Organizatörler, proje liderleri, mentorlar, etkinlik koordinatörleri, içerik üreticileri ve topluluk yöneticileri gibi gönüllü roller bulunur."
+    },
+    {
+      "id": 10,
+      "question": "Sponsorluk veya işbirliği nasıl yapılır?",
+      "answer": "Şirket ve akademik işbirlikleri için resmi e-posta aracılığıyla sponsorluk paketleri veya ortak etkinlik teklifleri gönderilebilir; organizasyon komitesi ile görüşülür."
+    },
+    {
+      "id": 11,
+      "question": "İlk adım olarak ne yapmalıyım?",
+      "answer": "Topluluk instagram sayfasını takip et ve mevcut etkinlikler/mentorluk fırsatları hakkında bilgi iste. Basit bir proje veya atölyeye kayıt olmak iyi bir başlangıçtır."
+    },
+    {
+      "id": 12,
+      "question": "Topluluk üyeleri hangi becerilere sahip olmalı?",
+      "answer": "Topluluğumza hehangi bir ön koşul olmamakla birlikte, temel programlama bilgisi (özellikle Python) ve yapay zeka/makine öğrenimi konularına ilgi duyan herkes katılabilir."
+    },
+    {
+      "id": 13,
+      "question": "Topluluk hangi platformlarda aktif?",
+      "answer": "Ege Yapay Zeka Topluluğu, Instagram, LinkedIn ve üniversite içi forumlarda aktiftir. Ayrıca, etkinlikler ve duyurular için WhatsApp grupları da kullanılmaktadır."
+    },
+    {
+      "id": 14,
+      "question": "Ege Yapay Zeka topluluğunun yönetim kurulunda kimler vardır?",
+      "answer": "Yönetim kurulunda genellikle topluluk kurucuları, proje liderleri ve deneyimli üyeler bulunur. Güncel yönetim kurulu üyeleri hakkında bilgi almak için topluluğun resmi iletişim kanallarını kullanabilirsiniz."
+    },
+    {
+      "id": 15,
       "question": "Ege Üniversitesi Yapay Zeka Topluluğu'nda aktif olarak kaç proje geliştirilmektedir?",
       "answer": "Ege Üniversitesi Yapay Zeka Topluluğu'nda aktif olarak 3 proje geliştirilmektedir."
     },
     {
-      "id": 27,
+      "id": 16,
+      "question": "Ege Yapay Zeka Topluluğu ne zaman kuruldu",
+      "answer": "Ege Yapay Zeka Topluluğu, 2024 yılında Ege Üniversitesi öğrencileri tarafından kurulmuştur."
+    },
+    {
+      "id": 17,
+      "question": "Topluluk üyeleri hangi programlama dillerini kullanıyor?",
+      "answer": "Topluluk üyeleri genellikle Python programlama diLini kullanmaktadır. Ancak, proje gereksinimlerine bağlı olarak diğer diller de kullanılabilir."
+    },
+    {
+      "id": 18,
+      "question": "Topluluk şimdiye kadar hangi başarıları elde etti?",
+      "answer": "Topluluk, çeşitli workshoplar düzenlemiş, çeşitli projelere imza atmış ve sosyal etkinlikler düzenleyerek üyelerinin bilgi ve deneyimlerini artırmalarına katkıda bulunmuştur."
+    },
+    {
+      "id": 19,
+      "question": "Ege Üniversitesi Yapay Zeka Topluluğu'nda bulunan birimler nelerdir?",
+      "answer": "Ege Üniversitesi Yapay Zeka Topluluğu'nda bulunan birimler; Literatür Birimi, Sosyal Medya Birimi, Organizasyon ve Sponsorluk Birimi ve Proje Birimi'dir."
+    },
+    {
+      "id": 20,
       "question": "Ege Üniversitesi Yapay Zeka Topluluğu'nda aktif olarak geliştirilen projeler nelerdir?",
       "answer": "Ege Üniversitesi Yapay Zeka Topluluğu'nda aktif olarak geliştirilen projeler; Chatbot, Websitesi, Borsa botu projeleridir."
-    },
-    {
-      "id": 28,
-      "question": "Türkiye'deki coğrafi bölgeler nelerdir?",
-      "answer": "Türkiye; İç Anadolu, Doğu Anadolu, Güneydoğu Anadolu, Karadeniz, Akdeniz, Marmara ve Ege bölgeleri olmak üzere 7 coğrafi bölgeden oluşur."
-    },
-    {
-      "id": 29,
-      "question": "Dünyanın en uzun nehri hangisidir?",
-      "answer": "Dünyanın en uzun nehri Nil Nehridir."
-    },
-    {
-      "id": 30,
-      "question": "Bilgisayarın beyni olarak adlandırılan parça hangisidir?",
-      "answer": "Bilgisayarın beyni olarak adlandırılan parça işlemci yani CPU'dur."
-    },
-    {
-      "id": 31,
-      "question": "Ege Üniversitesi kampüsünde öğrenciler için barınma seçenekleri nelerdir?",
-      "answer":"Ege Üniversitesi kampüsünde öğrenciler için barınma seçenekleri; Öğrenci Köyü, KYK yurtları ve özel yurtlardır."
-    },
-    {
-      "id": 32,
-      "question": "Ege Üniversitesi'nde derslere devam zorunluluğu nasıl belirlenir?",
-      "answer": "Ege Üniversitesi'nde derslere devam zorunluluğunu her bölümün ders müfredatı ve yönetmeliği belirler."
-    },
-    {
-      "id": 33,
-      "question": "Ege Üniversitesi öğrencileri staj onaylarını nasıl alır?",
-      "answer": "Ege Üniversitesi öğrencilerinin staj belgeleri bölüm sekretaryası ve staj koordinatörü onayıyla tamamlanır."
-    },
-    {
-      "id": 34,
-      "question": "Ege Üniversitesi'nde akademik takvim hangi kaynakta bulunur?",
-      "answer": "Üniversitenin resmi web sitesi ve öğrenci bilgi sistemi kaynaklarında bulunur."
-    },
-    {
-      "id": 35,
-      "question": "Ege Üniversitesi’nde yaz okulu hizmeti verilir mi?",
-      "answer": "Ege Üniversitesi'nde bazı dönemlerde yaz okulu programları akademik takvime göre açılmaktadır."
-    },
-    {
-      "id": 36,
-      "question": "Güneş’e en yakın gezegen hangisidir?",
-      "answer": "Güneş’e en yakın gezegen Merkür’dür."
-    },
-    {
-      "id": 37,
-      "question": "Türkiye hangi yarımkürede yer alır?",
-      "answer": "Türkiye Kuzey Yarımküre'de yer alır."
-    },
-    {
-      "id": 38,
-      "question": "Mona Lisa tablosunu kim yapmıştır?",
-      "answer": "Mona Lisa tablosunu Leonardo da Vinci yapmıştır."
-    },
-    {
-      "id": 39,
-      "question": "Dünyanın en yüksek dağı hangi dağdır?",
-      "answer": "Dünyanın en yüksek dağı Everest'tir."
-    },
-    {
-      "id": 40,
-      "question": "Güneş Sistemi kaç gezegenden oluşur?",
-      "answer": "Güneş Sistemi 8 gezegenden oluşur."
-    },
-    {
-      "id": 41,
-      "question": "Güneş Sistemi'nde bulunan gezegenler nelerdir?",
-      "answer": "Güneş Sistemi'nde bulunan gezegenler; Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs ve Neptün'dür."
-    },
-    {
-      "id": 42,
-      "question": "Dünyanın yüzölçümü olarak en büyük ülkesi hangisidir?",
-      "answer": "Dünyanın yüzölçümü olarak en büyük ülkesi Rusya'dır."
-    },
-    {
-      "id": 43,
-      "question": "Atomun artı yüklü taneciği hangisidir?",
-      "answer": "Atomun artı yüklü parçacığı protondur."
-    },
-    {
-      "id": 44,
-      "question": "Atomun eksi yüklü taneciği hangisidir?",
-      "answer": "Atomun eksi yüklü taneciği elektrondur."
-    },
-    {
-      "id": 45,
-      "question": "Elektrik iletimi en iyi olan metal hangisidir?",
-      "answer": "Elektrik iletimi en iyi olan metal gümüştür."
-    },
-    {
-      "id": 46,
-      "question": "En çok Nobel ödülü alan ülke hangisidir?",
-      "answer": "En çok Nobel ödülü alan ülke ABD'dir."
-    },
-    {
-      "id": 47,
-      "question": "Dünyanın yüzölçümü olarak en küçük ülkesi hangisidir?",
-      "answer": "Dünyanın yüzölçümü olarak en küçük ülkesi Vatikan'dır."
-    },
-    {
-      "id": 48,
-      "question": "Dünyanın en büyük yanardağı hangisidir?",
-      "answer": "Dünyanın en büyük yanardağı Mauna Loa Dağı'dır."
-    },
-    {
-      "id": 49,
-      "question": "En çok kullanılan arama motoru hangisidir?",
-      "answer": "Google, en çok kullanılan arama motorudur."
-    },
-    {
-      "id": 50,
-      "question": "En hızlı büyüyen bitki hangisidir?",
-      "answer": "En hızlı büyüyen bitki bambudur."
-    },
-    {
-      "id": 51,
-      "question": "Ege Üniversitesi bir devlet üniversitesi midir?",
-      "answer": "Evet, Ege Üniversitesi bir devlet üniversitesidir."
-    },
-    {
-      "id": 52,
-      "question": "Ege Üniversitesi kampüsünde otopark bulunur mu?",
-      "answer": "Evet, kampüs içinde otopark alanları bulunmaktadır."
-    },
-    {
-      "id": 53,
-      "question": "Ege Üniversitesi öğrencileri danışman hocaya sahip midir?",
-      "answer": "Evet, her öğrencinin akademik danışmanı vardır."
-    },
-    {
-      "id": 54,
-      "question": "Ege Üniversitesi Erasmus programına katılır mı?",
-      "answer": "Evet Ege Üniversitesi Erasmus programına katılmaktadır."
-    },
-    {
-      "id": 55,
-      "question": "Ege Üniversitesi kampüsü engelli erişimine uygun mudur?",
-      "answer": "Evet, Ege Üniversitesi kampüsü engelli erişimine uygundur."
-    },
-    {
-      "id": 56,
-      "question": "Türkiye Cumhuriyeti hangi yılda kurulmuştur?",
-      "answer": "Türkiye Cumhuriyeti 1923 yılında kurulmuştur."
-    },
-    {
-      "id": 57,
-      "question": "Türkiye'nin en uzun nehri hangisidir?",
-      "answer": "Türkiye'nin en uzun nehri Kızılırmak Nehri'dir."
-    },
-    {
-      "id": 58,
-      "question": "Türkiye hangi kıtada yer alır?",
-      "answer": "Türkiye Avrupa ve Asya kıtalarında yer alır."
-    },
-    {
-      "id": 59,
-      "question": "Türkiye'nin en büyük nüfuslu şehri hangisidir?",
-      "answer": "Türkiye'nin en büyük nüfuslu şehri İstanbul'dur."
-    },
-    {
-      "id": 60,
-      "question": "Dünya’da en yaygın kullanılan enerji kaynağı hangisidir?",
-      "answer": "Dünya'da en yaygın kullanılan enerji kaynağı fosil yakıtlardır."
     }
   ]
 }
+
