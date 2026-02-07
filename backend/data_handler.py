@@ -2,27 +2,30 @@ import json
 import os
 
 class DataHandler:
-    def __init__(self, file_path="sorular.json"):
-        self.json_path = self._find_file(file_path)
+    def __init__(self, filename="sorular.json"):
+        self.json_path = self._find_file(filename)
         self.data = self.load_data()
 
     def _find_file(self, filename):
         current_dir = os.path.dirname(os.path.abspath(__file__))
-        path1 = os.path.join(current_dir, filename)
+        base_dir = os.path.dirname(current_dir)
 
-        path2 = os.path.join(os.path.dirname(current_dir), filename)
+        paths_to_check = [
+            os.path.join(base_dir, "data", filename), 
+            os.path.join(current_dir, filename),       
+            os.path.join(base_dir, filename),          
+            filename                                   
+        ]
 
-        path3 = filename
-
-        if os.path.exists(path1): return path1
-        if os.path.exists(path2): return path2
-        if os.path.exists(path3): return path3
+        for path in paths_to_check:
+            if os.path.exists(path):
+                return path
         
         return None
 
     def load_data(self):
         if not self.json_path:
-            print(f"⚠️ Veri dosyası (sorular.json) hiçbir yerde bulunamadı.")
+            print(f"⚠️ UYARI: '{self.json_path}' bulunamadı. JSON cevapları çalışmayacak.")
             return []
         
         try:
@@ -50,9 +53,9 @@ class DataHandler:
             if soru and soru.lower().strip() == user_input:
                 print(f"🎯 Veritabanından hızlı cevap bulundu: {soru}")
                 return cevap
-            
+
         return None
 
 if __name__ == "__main__":
     handler = DataHandler()
-    print(f"Yüklenen Veri Sayısı: {len(handler.data)}")
+    print(f"Yüklenen Soru Sayısı: {len(handler.data)}")
