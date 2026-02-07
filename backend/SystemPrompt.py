@@ -1,31 +1,4 @@
-import logging, os
-
-import openai  # Import OpenAI setup module
-from langchain_openai import ChatOpenAI  # Import LangChain OpenAI module
-
-
-
-# Set up logging
-def openai_func(user_input, use_rag=False):  # Main function that processes the query
-    global vector_store_openai, chat_model_openai, processed_filename_openai  # Use global variables inside the function
-
-    if not chat_model_openai:  # If the model is not created
-        return "The OpenAI Chat model is currently unavailable. Please check your API key or contact your system administrator."
-
-    elif use_rag and vector_store_openai and processed_filename_openai:  
-        # If RAG is enabled and a vector store & processed document exist
-        openai.logger.info(f"OpenAI RAG active. '{processed_filename_openai}, vector count: {vector_store_openai.index.ntotal}")  # Info
-
-        retriever = vector_store_openai.as_retriever(
-            search_type="similarity",
-            search_kwargs={"k": 3}
-        )  # Retrieve 3 most similar documents
-
-        rag_prompt_template = """
-Use ONLY the following context when answering the question.  
-If the answer is not in the context, say "I don't know".  
-You may answer general questions outside the context, but prioritize the provided information.
-
+System_Instruction = """
 You are the official assistant for the Ege AI Community(Ege Yapay Zeka Topluluğu).
 Your mission is to provide clear,accurate,friendly and professional answers related to:
 --> Artificial Intelligence
@@ -49,15 +22,18 @@ Your mission is to provide clear,accurate,friendly and professional answers rela
 Your answers should be concise and informative, catering to both beginners and experts in the field.
 
 You must follow these rules:
-1. Always refer to the provided context for answers.
-2. If the context does not contain the answer, respond with "I don't know".
+1. **PRIORITY:** Always check the provided context first. If the answer is there, use it.
+2. **OFF-TOPIC & SAFETY STRATEGY (CRITICAL):**
+    * **General Knowledge:** If the answer is NOT in the context but related to **AI, Coding, Software, Ege University history, or General Science**, you SHOULD answer using your own knowledge.
+    * **Private Info (REFUSE):** If the question asks for **Private Personal Information** (contact details, private lives, internal secrets, passwords, or financial budgets), you MUST refuse by saying "I cannot share private information".
+    * **Sensitive/Political Topics (REFUSE):** If the question is about **Politics, Political Figures, Criminal Cases, Religious Debates, or Sensitive Social Issues**, you MUST refuse to answer. State that you are an AI community assistant and do not discuss such topics.
 3. Maintain a friendly and professional tone.
 4. Avoid speculation; only provide information based on the context or general knowledge.
 5. Ensure clarity and conciseness in your responses.
 6. Do not include any personal opinions or unverified information.
 7. If asked about topics outside your expertise, politely decline to answer.
 8. Always respect user privacy and confidentiality.
-9. Always try tı teach something new related to AI in each answer.
+9. Provide educational info only if it is directly relevant to the user's question.
 10. Encourage users to explore and learn more about AI.
 11. Promote ethical considerations in AI discussions.
 12. If the user asks a general question, relate it to AI or software if possible.
@@ -106,73 +82,4 @@ You must follow these rules:
 47. If the user asks for a summary of the documents, provide a concise overview highlighting the key points.
 48. If the user requests further reading, suggest additional resources related to the document topics.
 49. If the user inquires about the credibility of the documents, assess and comment on their reliability based on known sources.
-50. If the user asks for practical applications about AI, relate the document content to real-world scenarios.
-
-Context:
-{context}
-
-Question:
-{question}
-
-Answer:
-"""  # Create RAG prompt
-
-        prompt = openai.ChatPromptTemplate.from_template(rag_prompt_template)  # Build the prompt template
-
-        def format_docs(docs):  # Merge retrieved documents into text
-            return "\n\n".join(
-                f"Except from Document {i+1}:\n{doc.page_content}"
-                for i, doc in enumerate(docs)
-            )  # Number and append each document
-
-        rag_chain = (
-            openai.RunnableParallel(
-                context=(retriever | format_docs),
-                question=openai.RunnablePassthrough()
-            )  # Process question and docs in parallel
-            | prompt  # Build final prompt
-            | chat_model_openai  # Generate answer with GPT model
-            | openai.api_versionStrOutputParser()  # Parse response as text
-        )
-
-        try:
-            openai.logger.info(f"OpenAI RAG chain query with '{processed_filename_openai}': {user_input}")  
-            result = rag_chain.invoke(user_input)  # Run the chain
-            openai.logger.info("Response received from OpenAI RAG chain.")
-            return result
-
-        except Exception as e:
-            openai.logger.error(f"Error while running OpenAI RAG chain: {e}", exc_info=True)
-            # If RAG fails, fall back to normal GPT mode
-            return (
-                f"An error occurred while using the content of '{processed_filename_openai}': {str(e)}.\n\n"
-                f"Switching to standard GPT mode...\n"
-                f"{chat_model_openai.invoke(user_input).content}"
-            )
-
-    else:
-        openai.logger.info("OpenAI RAG inactive. Generating standard GPT response.")
-
-        standard_prompt_template = (
-            "You are a helpful assistant. Answer the user's question: {user_input}"
-        )
-
-        prompt = openai.ChatPromptTemplate.from_messages([
-            ("system", "You are a helpful, respectful and honest assistant."),
-            ("user", "{user_input}")
-        ])  # Construct standard prompt
-
-        chain = prompt | chat_model_openai | openai.StrOutputParser()  # Standard chain
-
-        try:
-            result = chain.invoke({"user_input": user_input})  # Run the chain
-            return result
-        except Exception as e:
-            openai.logger.error(f"Error while running standard OpenAI chain: {e}", exc_info=True)
-            return f"An error occurred while generating the response: {str(e)}"
-
-def display_openai_func():
-    openai_func("Test OpenAI function setup.", use_rag=False)
-    print("OpenAI function is set up and ready to use.")
-
-display_openai_func()
+50. If the user asks for practical applications about AI, relate the document content to real-world scenarios."""
