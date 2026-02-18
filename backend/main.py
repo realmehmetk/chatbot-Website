@@ -1,101 +1,177 @@
 import json
 import os
+from contextlib import asynccontextmanager
+from typing import Dict, List, Optional
+
 from fastapi import FastAPI
 from pydantic import BaseModel
-from typing import List, Dict
-from contextlib import asynccontextmanager
-from ai_service import ai_service
 
-FAQ_DATA = {}
+# Kendi servislerimiz
+from backend.ai_service import AIService
+from backend.rag_service import RAGService
 
-def load_faq_data():
-    global FAQ_DATA
-    try:    
-        file_path = os.path.join(os.path.dirname(__file__), "sorular.json")
+try:
+    from backend.intent_router import IntentRouter
+except ImportError:
+    IntentRouter = None
+    print("⚠️ UYARI: intent_router.py bulunamadı. Niyet algılama çalışmayacak.")
+
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.vectorstores import FAISS
+from langchain_core.documents import Document
+
+ai_service: Optional[AIService] = None
+rag_service: Optional[RAGService] = None
+intent_router = None
+faq_matcher = None
+
+FAQ_DATA: Dict[str, str] = {}
+FAQ_SEMANTIC_THRESHOLD = 0.35     # Benzerlik oranı (düşük = daha benzer)
+FAQ_TOP2_MARGIN = 0.05            # Kararsız kalırsa cevap verme
+BYPASS_DISTANCE_THRESHOLD = 0.30  # RAG çok eminse direkt cevap ver
+
+class FAQSemanticMatcher:
+    def __init__(self, qa_dict: Dict[str, str]):
+        self.qa = qa_dict
+        model_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "models", "paraphrase-multilingual-MiniLM-L12-v2-clean")
         
-        if os.path.exists(file_path):
-            with open(file_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-
-            if "questions" in data:
-                for item in data["questions"]:
-                    question_text = item["question"].lower().strip()
-                    answer_text = item["answer"]
-                    FAQ_DATA[question_text] = answer_text
-                
-                print(f"✅ {len(FAQ_DATA)} adet soru veritabanından yüklendi.")
-            else:
-                print("⚠️ JSON formatı beklendiği gibi değil ('questions' anahtarı yok).")
+        if os.path.exists(model_path):
+            print(f"🧠 Semantic Model Yükleniyor: {model_path}")
+            self.embeddings = HuggingFaceEmbeddings(model_name=model_path)
         else:
-            print("⚠️ sorular.json dosyası bulunamadı, sadece AI çalışacak.")
-            FAQ_DATA = {}
+            print("⚠️ Model bulunamadı! HuggingFace üzerinden varsayılan model deneniyor (Yavaş olabilir)...")
+            self.embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
 
-    except Exception as e:
-        print(f"❌ JSON yüklenirken hata oluştu: {e}")
+        docs = [Document(page_content=q, metadata={"q": q}) for q in qa_dict.keys()]
+        self.vs = FAISS.from_documents(docs, self.embeddings)
+
+    def match_topk(self, user_text: str, k: int = 2):
+        if not user_text or not user_text.strip():
+            return []
+        return self.vs.similarity_search_with_score(user_text, k=k)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    load_faq_data()
+    global ai_service, rag_service, intent_router, faq_matcher, FAQ_DATA
+
+    print("🚀 Sistem Başlatılıyor...")
+
+    ai_service = AIService()
+
+    rag_service = RAGService()
+
+    try:
+        json_path = os.path.join(os.path.dirname(__file__), "..", "data", "sorular.json")
+        if os.path.exists(json_path):
+            with open(json_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                questions = data.get("questions", []) if isinstance(data, dict) else data
+                for item in questions:
+                    q = (item.get("question") or item.get("soru") or "").lower().strip()
+                    a = (item.get("answer") or item.get("cevap") or "").strip()
+                    if q and a:
+                        FAQ_DATA[q] = a
+            print(f"✅ {len(FAQ_DATA)} adet FAQ sorusu yüklendi.")
+
+            try:
+                faq_matcher = FAQSemanticMatcher(FAQ_DATA)
+            except Exception as e:
+                print(f"❌ Semantic Matcher hatası: {e}")
+        else:
+            print("⚠️ sorular.json bulunamadı.")
+    except Exception as e:
+        print(f"❌ JSON Yükleme hatası: {e}")
+
+    if IntentRouter:
+        try:
+            from backend.intent_router import INTENT_EXAMPLES
+            intent_router = IntentRouter(examples_by_intent=INTENT_EXAMPLES)
+            print("🧠 Niyet Algılama (Intent Router) Aktif!")
+        except Exception as e:
+            print(f"⚠️ Intent Router başlatılamadı: {e}")
+
     yield
+    
+    print("🛑 Sistem Kapatılıyor...")
     await ai_service.close()
-    print("AI Service closed.")
 
 app = FastAPI(lifespan=lifespan)
 
+
+class Message(BaseModel):
+    role: str
+    content: str
+
 class ChatRequest(BaseModel):
-    messages: List[Dict[str, str]]
-    provider: str = "gemini"
+    messages: List[Message]
+    provider: str = "gemini" # 'gemini' veya 'openai'
+
+def _last_user_message(history: List[Dict[str, str]]) -> str:
+    for msg in reversed(history):
+        if msg.get("role") == "user":
+            return msg.get("content") or ""
+    return ""
+
+def _replace_last_user(history: List[Dict[str, str]], new_content: str) -> List[Dict[str, str]]:
+    enriched = history.copy()
+    for i in range(len(enriched) - 1, -1, -1):
+        if enriched[i].get("role") == "user":
+            enriched[i] = {"role": "user", "content": new_content}
+            break
+    return enriched
 
 @app.post("/api/chat")
 async def chat_endpoint(request: ChatRequest):
-    full_history = request.messages
+    global ai_service, rag_service, intent_router, faq_matcher
 
-    last_user_message = ""
-    for msg in reversed(full_history):
-        if msg["role"] == "user":
-            last_user_message = msg["content"]
-            break
+    full_history = [msg.model_dump() for msg in request.messages]
+    last_message = _last_user_message(full_history)
+    cleaned_input = last_message.lower().strip()
 
-    cleaned_input = last_user_message.lower().strip()
+    if intent_router:
+        intent_res = intent_router.classify(last_message)
+        if intent_res.intent in ["greeting", "thanks", "goodbye"]:
+            return {"response": await ai_service.ask_gemini(full_history), "source": f"intent/{intent_res.intent}"}
 
     if cleaned_input in FAQ_DATA:
-        print(f"🎯 Veritabanında bulundu: '{cleaned_input}'")
-        return {
-            "response": FAQ_DATA[cleaned_input],
-            "provider": "local_db"
-        }
+        return {"response": FAQ_DATA[cleaned_input], "source": "faq_exact"}
 
-    selected_provider = request.provider.lower()
-    response_text = ""
-    final_provider = selected_provider
+    if faq_matcher:
+        top = faq_matcher.match_topk(last_message, k=1)
+        if top:
+            doc, score = top[0]
+            if score < FAQ_SEMANTIC_THRESHOLD: 
+                q_original = doc.metadata["q"]
+                return {"response": FAQ_DATA[q_original], "source": "faq_semantic", "score": float(score)}
 
-    if selected_provider == "openai":
-        try:
-            response_text = await ai_service.ask_openai(full_history)
-            final_provider = "openai"
-        except Exception as e:
-            response_text = f"OpenAI hata verdi: {str(e)}"
-            final_provider = "failed"
-            
-    else:
-        try:
-            response_text = await ai_service.ask_gemini(full_history)
-            final_provider = "gemini"
+    context = ""
+    if rag_service:
+        context = rag_service.get_relevant_context(last_message) 
+
+    if context:
+        enriched_prompt = f"""
+        Aşağıdaki BAĞLAM bilgisini kullanarak soruyu cevapla.
         
-        except Exception as e:
-            print(f"⚠️ Gemini başarısız oldu ({str(e)}). OpenAI'ye geçiliyor...")
-            try:
-                response_text = await ai_service.ask_openai(full_history)
-                final_provider = "openai"
-            except Exception as e2:
-                response_text = "Üzgünüm, şu an ne yerel veritabanında ne de yapay zekada cevap bulabildim."
-                final_provider = "failed"
-    
-    return {
-        "response": response_text,
-        "provider": final_provider
-    }
+        BAĞLAM:
+        {context[:4000]}
+        
+        SORU:
+        {last_message}
+        """
+    else:
+        enriched_prompt = last_message
 
-@app.get("/api/health")
-async def root():
-    return {"status": "OK", "loaded_questions": len(FAQ_DATA)}
+    enriched_history = _replace_last_user(full_history, enriched_prompt)
+
+    if request.provider == "openai":
+        response = await ai_service.ask_openai(enriched_history)
+    else:
+        response = await ai_service.ask_gemini(enriched_history)
+        if not response: 
+            response = await ai_service.ask_openai(enriched_history)
+
+    return {"response": response, "source": "llm_rag" if context else "llm_general"}
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("backend.main:app", host="127.0.0.1", port=8000, reload=True)

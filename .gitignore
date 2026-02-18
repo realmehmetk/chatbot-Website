@@ -8,3 +8,4 @@ __pycache__/
 .vscode/
 faiss_index/
 test_console.py
+models/

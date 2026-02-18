@@ -1,11 +1,10 @@
 import os
-import asyncio
 import httpx
 import google.generativeai as genai
 from dotenv import load_dotenv
 from backend.data_handler import DataHandler
 from backend.rag_service import RAGService
-from backend.SystemPrompt import System_Instruction 
+from backend.SystemPrompt import System_Instruction
 
 load_dotenv()
 
@@ -22,13 +21,6 @@ if not OPENAI_KEYS or OPENAI_KEYS == ['']:
 current_gemini_index = 0
 current_openai_index = 0
 
-def get_openai_key():
-    global current_openai_index
-    if not OPENAI_KEYS: return None
-    key = OPENAI_KEYS[current_openai_index]
-    current_openai_index = (current_openai_index + 1) % len(OPENAI_KEYS)
-    return key.strip()
-
 def get_gemini_key():
     global current_gemini_index
     if not GEMINI_KEYS: return None
@@ -36,11 +28,17 @@ def get_gemini_key():
     current_gemini_index = (current_gemini_index + 1) % len(GEMINI_KEYS)
     return key.strip()
 
+def get_openai_key():
+    global current_openai_index
+    if not OPENAI_KEYS: return None
+    key = OPENAI_KEYS[current_openai_index]
+    current_openai_index = (current_openai_index + 1) % len(OPENAI_KEYS)
+    return key.strip()
+
 class AIService:
     def __init__(self):
         self.data_handler = DataHandler()
         self.rag = RAGService()
-        self.full_history = [] 
         self.http_client = httpx.AsyncClient(timeout=30) 
 
     async def ask_openai(self, history):
@@ -56,11 +54,12 @@ class AIService:
                     "Authorization": f"Bearer {api_key}",
                     "Content-Type": "application/json"
                 }
+
                 messages_payload = [{"role": "system", "content": System_Instruction}] + history
                 
                 payload = {
                     "model": "gpt-4o-mini", 
-                    "messages": messages_payload, 
+                    "messages": messages_payload,
                     "max_tokens": 500,
                     "temperature": 0.7
                 }
@@ -93,8 +92,9 @@ class AIService:
             try:
                 api_key = get_gemini_key()
                 genai.configure(api_key=api_key)
+                
                 model = genai.GenerativeModel(
-                    'gemini-3-flash-preview',
+                    'gemini-1.5-flash',
                     system_instruction=System_Instruction
                 )
 
@@ -102,18 +102,25 @@ class AIService:
                 return response.text
             except Exception as e:
                 print(f"❌ Gemini Hatası: {e}")
-                await asyncio.sleep(1)
                 continue
         return None
 
-    async def get_response(self, user_input: str):
-        json_answer = self.data_handler.find_answer(user_input)
-        if json_answer: return json_answer
-
-        print("🔍 Bilgi bankası taranıyor...")
-
-        context = self.rag.get_relevant_context(user_input)
+    async def get_response(self, messages: list):
+        if not messages:
+            return "Mesaj geçmişi boş."
         
+        last_user_message = messages[-1]["content"]
+        print(f"📥 Yeni Soru: {last_user_message}")
+
+        json_answer = self.data_handler.find_answer(last_user_message)
+        if json_answer and json_answer != "Cevap yok":
+            print(f"🎯 JSON Cevabı bulundu: {json_answer}")
+            return json_answer
+
+        print("🔍 Bilgi bankası taranıyor (RAG)...")
+        context = self.rag.get_relevant_context(last_user_message)
+
+        enriched_prompt = last_user_message
         if context:
             print(f"📄 Bulunan Bağlam: {context[:50]}...")
             enriched_prompt = f"""
@@ -123,22 +130,18 @@ class AIService:
             {context}
             
             KULLANICI SORUSU:
-            {user_input}
+            {last_user_message}
             """
-        else:
-            enriched_prompt = user_input
 
-        temp_history = self.full_history + [{"role": "user", "content": enriched_prompt}]
+        current_history = messages[:-1] + [{"role": "user", "content": enriched_prompt}]
 
-        response = await self.ask_gemini(temp_history)
+        response = await self.ask_gemini(current_history)
 
         if not response:
             print("⚠️ Gemini cevap veremedi, OpenAI devreye giriyor...")
-            response = await self.ask_openai(temp_history)
+            response = await self.ask_openai(current_history)
 
         if response:
-            self.full_history.append({"role": "user", "content": user_input})
-            self.full_history.append({"role": "assistant", "content": response})
             return response
         else:
             return "Üzgünüm, şu an servisler cevap veremiyor."
