@@ -94,7 +94,7 @@ class AIService:
                 genai.configure(api_key=api_key)
                 
                 model = genai.GenerativeModel(
-                    'gemini-1.5-flash',
+                    'gemini-3-flash-preview',
                     system_instruction=System_Instruction
                 )
 
