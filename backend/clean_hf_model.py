@@ -1,4 +1,5 @@
 import os
+import gc
 from pathlib import Path
 import torch
 from huggingface_hub import snapshot_download
@@ -41,7 +42,6 @@ def main():
     for weight_path in candidates:
         print("\nKontrol ediliyor:", weight_path.name)
 
-        # .bin dosyası temizliği
         if weight_path.name.endswith(".bin"):
             sd = torch.load(weight_path, map_location="cpu")
             removed = remove_position_ids_from_state_dict(sd)
@@ -52,16 +52,24 @@ def main():
             else:
                 print("Temizlenecek bir şey yok (.bin)")
 
-        # .safetensors dosyası temizliği
         elif weight_path.name.endswith(".safetensors"):
             if st_load is None:
                 print("⚠️ safetensors kütüphanesi eksik, bu dosya atlanıyor.")
                 continue
-            
-            sd = st_load(str(weight_path))
+
+            mapped_sd = st_load(str(weight_path))
+            sd = {k: v.clone() for k, v in mapped_sd.items()}
+
+            del mapped_sd
+            gc.collect() 
+
             removed = remove_position_ids_from_state_dict(sd)
             if removed > 0:
-                st_save(sd, str(weight_path))
+                temp_path = str(weight_path) + ".tmp"
+                st_save(sd, temp_path)
+                os.remove(str(weight_path)) 
+                os.rename(temp_path, str(weight_path)) 
+                
                 print(f"✅ Temizlendi: {removed} anahtar silindi (.safetensors)")
                 cleaned_any = True
             else:

@@ -54,7 +54,7 @@ def main():
 
             try:
                 # POST İsteği At
-                response = requests.post(API_URL, json=payload, timeout=30)
+                response = requests.post(API_URL, json=payload, timeout=120)
                 response.raise_for_status() # Hata varsa yakala
 
                 data = response.json()

@@ -49,7 +49,7 @@ class IntentRouter:
             # Hata fırlat ki çalıştığını sanma
             raise FileNotFoundError(f"Model bulunamadı: {self.model_path}")
 
-        print(f"📂 Yerel Model Yükleniyor: {self.model_path}")
+        print(f"📂 Yerel Model Yükleniyor: models/{os.path.basename(self.model_path)}")
         
         # Model localden yükleniyor
         self.embeddings = HuggingFaceEmbeddings(

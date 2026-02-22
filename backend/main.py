@@ -36,7 +36,7 @@ class FAQSemanticMatcher:
         model_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "models", "paraphrase-multilingual-MiniLM-L12-v2-clean")
         
         if os.path.exists(model_path):
-            print(f"🧠 Semantic Model Yükleniyor: {model_path}")
+            print(f"🧠 Semantic Model Yükleniyor: models/{os.path.basename(model_path)}")
             self.embeddings = HuggingFaceEmbeddings(model_name=model_path)
         else:
             print("⚠️ Model bulunamadı! HuggingFace üzerinden varsayılan model deneniyor (Yavaş olabilir)...")
