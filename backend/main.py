@@ -93,7 +93,8 @@ async def lifespan(app: FastAPI):
     yield
     
     print("🛑 Sistem Kapatılıyor...")
-    await ai_service.close()
+    if ai_service:
+        await ai_service.close()
 
 app = FastAPI(lifespan=lifespan)
 
@@ -124,6 +125,9 @@ def _replace_last_user(history: List[Dict[str, str]], new_content: str) -> List[
 async def chat_endpoint(request: ChatRequest):
     global ai_service, rag_service, intent_router, faq_matcher
 
+    if ai_service is None:
+        return {"response": "Sistem henüz hazır değil, lütfen bekleyin.", "source": "error"}
+
     full_history = [msg.model_dump() for msg in request.messages]
     last_message = _last_user_message(full_history)
     cleaned_input = last_message.lower().strip()
@@ -131,7 +135,10 @@ async def chat_endpoint(request: ChatRequest):
     if intent_router:
         intent_res = intent_router.classify(last_message)
         if intent_res.intent in ["greeting", "thanks", "goodbye"]:
-            return {"response": await ai_service.ask_gemini(full_history), "source": f"intent/{intent_res.intent}"}
+            intent_response = await ai_service.ask_gemini(full_history)
+            if intent_response:
+                return {"response": intent_response, "source": f"intent/{intent_res.intent}"}
+            # Gemini cevap veremediyse normal akışa devam et
 
     if cleaned_input in FAQ_DATA:
         return {"response": FAQ_DATA[cleaned_input], "source": "faq_exact"}

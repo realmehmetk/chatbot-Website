@@ -43,7 +43,7 @@ def main():
         print("\nKontrol ediliyor:", weight_path.name)
 
         if weight_path.name.endswith(".bin"):
-            sd = torch.load(weight_path, map_location="cpu")
+            sd = torch.load(weight_path, map_location="cpu", weights_only=True)
             removed = remove_position_ids_from_state_dict(sd)
             if removed > 0:
                 torch.save(sd, weight_path)
