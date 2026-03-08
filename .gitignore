@@ -1,11 +1,14 @@
-venv/
-env/
-.venv/
-.env
-backend/.env
-__pycache__/
-*.pyc
+# General
+.DS_Store
 .vscode/
-faiss_index/
-test_console.py
-models/
+.idea/
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Backend (PocketBase)
+backend/pb_data/
+backend/pocketbase
+backend/.env

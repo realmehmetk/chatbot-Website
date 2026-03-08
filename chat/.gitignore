@@ -1,0 +1,11 @@
+venv/
+env/
+.venv/
+.env
+backend/.env
+__pycache__/
+*.pyc
+.vscode/
+faiss_index/
+test_console.py
+models/

@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from typing import Dict, List, Optional
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 # Kendi servislerimiz
@@ -96,6 +97,15 @@ async def lifespan(app: FastAPI):
     await ai_service.close()
 
 app = FastAPI(lifespan=lifespan)
+
+# CORS — tarayıcı tabanlı frontend'den gelen isteklere izin ver
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],   # Production'da kendi domain'inizi yazın
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class Message(BaseModel):

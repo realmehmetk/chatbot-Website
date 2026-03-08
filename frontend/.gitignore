@@ -1,0 +1,14 @@
+# General
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Backend (PocketBase)
+backend/pb_data/
+backend/pocketbase
+backend/.env
