@@ -4,13 +4,10 @@ from dotenv import load_dotenv
 
 # PDF ve Metin İşleyiciler
 from langchain_community.document_loaders import PyPDFLoader
-try:
-    from langchain_text_splitters import RecursiveCharacterTextSplitter
-except ImportError:
-    from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-# Yerel Embedding Modeli
-from langchain_community.embeddings import HuggingFaceEmbeddings
+# Yerel Embedding Modeli (Çok dilli — Türkçe destekli)
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
 
@@ -19,9 +16,23 @@ load_dotenv()
 class RAGService:
     def __init__(self):
         print("🔧 RAG Servisi Başlatılıyor...")
+        
+        # Proje kök dizinini bul (backend'in bir üstü)
+        self.base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        
         print("📥 Yerel Beyin (Embedding) Yükleniyor...")
-        self.embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
-        self.vector_db_path = "faiss_index"
+        
+        # Çok dilli model yolunu belirle (intent_router ve main ile aynı model)
+        model_path = os.path.join(self.base_dir, "models", "paraphrase-multilingual-MiniLM-L12-v2-clean")
+        
+        if os.path.exists(model_path):
+            print(f"🧠 Yerel Model Kullanılıyor: models/{os.path.basename(model_path)}")
+            self.embeddings = HuggingFaceEmbeddings(model_name=model_path)
+        else:
+            print("⚠️ Yerel model bulunamadı! HuggingFace üzerinden varsayılan model deneniyor (Yavaş olabilir)...")
+            self.embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
+        
+        self.vector_db_path = os.path.join(self.base_dir, "faiss_index")
         self.vector_store = self._initialize_vector_store()
 
     def _initialize_vector_store(self):
@@ -44,8 +55,8 @@ class RAGService:
         print("🔄 'data' klasörü taranıyor...")
         docs = []
         
-        # Sadece 'data' klasörüne odaklanıyoruz
-        data_folder = "data"
+        # Mutlak yol kullan
+        data_folder = os.path.join(self.base_dir, "data")
         
         if not os.path.exists(data_folder):
             print(f"❌ HATA: '{data_folder}' klasörü bulunamadı!")

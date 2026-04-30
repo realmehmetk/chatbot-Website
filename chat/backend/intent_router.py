@@ -32,7 +32,7 @@ class IntentResult:
     confidence: float # Güven oranı (0.0 - 1.0 arası)
 
 class IntentRouter:
-    def __init__(self, examples_by_intent: Dict[str, List[str]] = None):
+    def __init__(self, examples_by_intent: Optional[Dict[str, List[str]]] = None):
         if examples_by_intent is None:
             examples_by_intent = INTENT_EXAMPLES
 

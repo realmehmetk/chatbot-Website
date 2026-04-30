@@ -1,6 +1,7 @@
 import os
 import httpx
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 from dotenv import load_dotenv
 from backend.data_handler import DataHandler
 from backend.rag_service import RAGService
@@ -80,32 +81,38 @@ class AIService:
 
         print("✨ Gemini Modeli deneniyor...")
 
+        # Geçmişi Gemini formatına çevir
         gemini_contents = []
         for msg in history:
             role = "model" if msg["role"] == "assistant" else "user"
-            gemini_contents.append({
-                "role": role,
-                "parts": [msg["content"]]
-            })
+            gemini_contents.append(
+                types.Content(
+                    role=role,
+                    parts=[types.Part.from_text(text=msg["content"])]
+                )
+            )
 
         for _ in range(len(GEMINI_KEYS)):
             try:
                 api_key = get_gemini_key()
-                genai.configure(api_key=api_key)
+                client = genai.Client(api_key=api_key)
                 
-                model = genai.GenerativeModel(
-                    'gemini-3-flash-preview',
-                    system_instruction=System_Instruction
+                response = await client.aio.models.generate_content(
+                    model='gemini-2.5-flash',
+                    contents=gemini_contents,
+                    config=types.GenerateContentConfig(
+                        system_instruction=System_Instruction,
+                        max_output_tokens=500,
+                        temperature=0.7,
+                    )
                 )
-
-                response = await model.generate_content_async(gemini_contents)
                 return response.text
             except Exception as e:
                 print(f"❌ Gemini Hatası: {e}")
                 continue
         return None
 
-    async def get_response(self, messages: list):
+    async def get_response(self, messages: list[dict[str, str]]):
         if not messages:
             return "Mesaj geçmişi boş."
         
@@ -133,7 +140,8 @@ class AIService:
             {last_user_message}
             """
 
-        current_history = messages[:-1] + [{"role": "user", "content": enriched_prompt}]
+        current_history: list[dict[str, str]] = list(messages)
+        current_history[-1] = {"role": "user", "content": enriched_prompt}
 
         response = await self.ask_gemini(current_history)
 

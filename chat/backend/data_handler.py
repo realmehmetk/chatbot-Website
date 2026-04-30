@@ -2,11 +2,12 @@ import json
 import os
 
 class DataHandler:
-    def __init__(self, filename="sorular.json"):
-        self.json_path = self._find_file(filename)
+    def __init__(self, filename: str = "sorular.json"):
+        self.filename = filename
+        self.json_path: str | None = self._find_file(filename)
         self.data = self.load_data()
 
-    def _find_file(self, filename):
+    def _find_file(self, filename: str) -> str | None:
         current_dir = os.path.dirname(os.path.abspath(__file__))
         base_dir = os.path.dirname(current_dir)
 
@@ -25,11 +26,13 @@ class DataHandler:
 
     def load_data(self):
         if not self.json_path:
-            print(f"⚠️ UYARI: '{self.json_path}' bulunamadı. JSON cevapları çalışmayacak.")
+            print(f"⚠️ UYARI: '{self.filename}' bulunamadı. JSON cevapları çalışmayacak.")
             return []
         
+        json_path = self.json_path
+        assert json_path is not None
         try:
-            with open(self.json_path, "r", encoding="utf-8") as f:
+            with open(json_path, "r", encoding="utf-8") as f:
                 content = json.load(f)
                 if isinstance(content, dict) and "questions" in content:
                     return content["questions"]
