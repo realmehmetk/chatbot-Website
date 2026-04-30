@@ -20,13 +20,13 @@ Bu proje, Ege Yapay Zeka Topluluğu için geliştirilmiş resmi web sitesidir. P
     ```bash
     cd backend
     docker build -t egeai-backend .
-    docker run -d -p 8090:8090 -v $(pwd)/pb_data:/pb/pb_data egeai-backend
+    docker run -d -p 8090:8090 -v "${PWD}/pb_data:/pb/pb_data" egeai-backend
     ```
 
 2.  **Frontend Ayarlarını Yapın:**
     `frontend/js/config.js` dosyasını açın ve API adresini güncelleyin (Localhost için varsayılan: `http://127.0.0.1:8090`).
 
 3.  **Frontend'i Çalıştırın:**
-    `frontend` klasöründeki dosyaları, kullandığınız kod editöründe yeni bir terminal açarak `cd frontend` ve ardından `php -S localhost:8000` komutlarını çalıştırın.
+    `frontend` klasöründeki dosyaları, kullandığınız kod editöründe yeni bir terminal açarak `cd frontend` ve ardından `php -S localhost:8001` komutlarını çalıştırın.
 
 Daha detaylı bilgi için `frontend` ve `backend` klasörlerindeki README dosyalarına bakabilirsiniz.
